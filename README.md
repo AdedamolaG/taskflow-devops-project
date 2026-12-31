@@ -123,24 +123,54 @@ Follow logs in real time with:
 ```bash
 sudo docker logs -f taskflow-app
 ```
+## Failure Testing and Troubleshooting
 
-## Current Project Status
+A controlled startup failure was simulated using a temporary Docker
+container without modifying the main application.
 
-- [x] Flask application and CRUD functionality
-- [x] Application health endpoint
-- [x] Dockerfile and image build
-- [x] Container deployment
-- [x] Automated Docker health checks
-- [ ] Failure testing and troubleshooting documentation
-- [ ] GitHub Actions CI/CD pipeline
+### Test performed
+A Python RuntimeError was deliberately triggered during container startup.
 
-## Future Improvements
+### Observed result
+- Container status: Exited (1)
+- Docker logs displayed a Python traceback.
+- The error message identified the simulated RuntimeError.
 
-- Automated testing
-- CI/CD workflow with GitHub Actions
-- Docker image publishing
-- Deployment to a cloud test environment
-- Persistent task storage using a database
+### Diagnosis
+The container stopped because its main Python process encountered
+an unhandled exception.
+
+### Resolution
+The temporary failed container was removed after inspecting its logs.
+The original TaskFlow container remained running and healthy.
+
+### Key learning
+Docker exit codes and container logs help identify application
+startup failures and support troubleshooting.
+
+## Project Status
+
+### Completed
+- [x] Built a Flask-based Task Manager application with full CRUD functionality.
+- [x] Implemented an application health endpoint (`/health`).
+- [x] Dockerized the application.
+- [x] Configured Docker health checks.
+- [x] Built and ran the Docker container successfully.
+- [x] Created automated tests using pytest.
+- [x] Implemented a GitHub Actions CI pipeline.
+- [x] Automated Python syntax checks, application tests, and Docker image builds.
+- [x] Performed controlled container failure testing.
+- [x] Inspected Docker logs and identified the simulated application failure.
+
+### In Progress
+- [ ] Deploy the application to an AWS EC2 test environment.
+- [ ] Implement deployment verification and release checks.
+- [ ] Document monitoring, troubleshooting, and rollback procedures.
+
+### Future Improvements
+- [ ] Introduce persistent storage using a database.
+- [ ] Implement automated deployment through CI/CD.
+- [ ] Explore container image publishing to a container registry.
 
 ## Author
 
